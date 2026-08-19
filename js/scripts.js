@@ -1,5 +1,5 @@
 const overlay = document.getElementById("loader-overlay");
-setTimeout(() => overlay.classList.add("hidden"), 1600);
+setTimeout(() => overlay.classList.add("hidden"), 3200);
 
 const heartsLayer = document.getElementById("hearts");
 const emojis = ["💖", "💕", "💗", "💓", "🌹", "💘", "❤️"];
@@ -39,34 +39,85 @@ btnQuestion.addEventListener("click", () => goTo("question"));
 const btnYes = document.getElementById("btn-yes");
 const btnNo = document.getElementById("btn-no");
 const noMessage = document.getElementById("no-message");
-let noCount = 0;
 
-function runAway() {
+const taunts = [
+  "T'es sûre ? 😢",
+  "Réfléchis bien... 🤔",
+  "Mais non ! 🤭",
+  "Impossible ! 😜",
+  "Abandonne, tu vas dire oui 😏",
+  "Toujours pas ? 💅",
+  "C'est le destin, accepte-le ✨"
+];
+
+let noCount = 0;
+let base = null;
+let cur = null;
+
+function celebrate() {
+  goTo("victory");
+  heartExplosion();
+}
+
+function flee() {
+  if (navigator.vibrate) navigator.vibrate(30);
   noCount++;
-  const x = Math.random() * (window.innerWidth - 140);
-  const y = Math.random() * (window.innerHeight - 60);
-  btnNo.style.position = "fixed";
-  btnNo.style.left = Math.max(0, x) + "px";
-  btnNo.style.top = Math.max(0, y) + "px";
-  btnNo.style.zIndex = "50";
-  btnYes.style.transform = "scale(" + (1 + Math.random() * 0.5) + ")";
-  if (noCount === 1) {
+
+  if (!base) {
+    const r = btnNo.getBoundingClientRect();
+    base = { x: r.left, y: r.top };
+    btnNo.style.position = "fixed";
+    btnNo.style.left = base.x + "px";
+    btnNo.style.top = base.y + "px";
+    btnNo.style.margin = "0";
+    btnNo.classList.add("fleeing");
+    cur = { x: base.x, y: base.y };
+  }
+
+  const pad = 20;
+  const maxX = Math.max(pad, window.innerWidth - btnNo.offsetWidth - pad);
+  const maxY = Math.max(pad, window.innerHeight - btnNo.offsetHeight - pad);
+  let nx, ny, tries = 0;
+  do {
+    nx = pad + Math.random() * (maxX - pad);
+    ny = pad + Math.random() * (maxY - pad);
+    tries++;
+  } while (Math.hypot(nx - cur.x, ny - cur.y) < 140 && tries < 10);
+
+  cur = { x: nx, y: ny };
+  btnNo.style.transform = `translate(${nx - base.x}px, ${ny - base.y}px)`;
+
+  btnYes.classList.add("grown");
+  btnYes.style.transform = `scale(${Math.min(1 + noCount * 0.15, 2.1)})`;
+
+  if (noCount <= taunts.length) {
     noMessage.classList.remove("hidden");
-  } else if (noCount === 3) {
-    btnNo.textContent = "Sûre ? 😢";
-  } else if (noCount === 6) {
-    btnNo.textContent = "Réessaie si tu peux 😜";
+    noMessage.textContent = taunts[noCount - 1];
+  }
+
+  if (noCount >= 8) {
+    btnNo.style.animation = "none";
+    btnNo.classList.add("btn-love");
+    btnNo.textContent = "OUI aussi 💖";
+    const node = btnNo.cloneNode(true);
+    btnNo.parentNode.replaceChild(node, btnNo);
+    node.addEventListener("click", celebrate);
   }
 }
 
-btnNo.addEventListener("mouseover", runAway);
-btnNo.addEventListener("click", runAway);
-btnNo.addEventListener("touchstart", runAway);
+const touchMode = "ontouchstart" in window || navigator.maxTouchPoints > 0;
 
-btnYes.addEventListener("click", () => {
-  goTo("victory");
-  heartExplosion();
-});
+btnYes.addEventListener("click", celebrate);
+
+if (touchMode) {
+  btnNo.addEventListener("touchstart", e => {
+    e.preventDefault();
+    flee();
+  }, { passive: false });
+} else {
+  btnNo.addEventListener("mouseover", flee);
+  btnNo.addEventListener("click", flee);
+}
 
 function heartExplosion() {
   for (let i = 0; i < 45; i++) {

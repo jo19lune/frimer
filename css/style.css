@@ -361,6 +361,13 @@ body {
   color: #fff;
   box-shadow: 0 0 25px rgba(233, 30, 99, .7);
   animation: lovePulse 1.2s ease-in-out infinite;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-love.grown {
+  animation: none;
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
 }
 
 .btn-love:hover {
@@ -372,6 +379,21 @@ body {
   background: rgba(255, 255, 255, .92);
   color: #5a4a5e;
   box-shadow: 0 4px 15px rgba(0, 0, 0, .2);
+  animation: tease 2.5s ease-in-out infinite;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-no.fleeing {
+  animation: none;
+  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1);
+  z-index: 50;
+}
+
+@keyframes tease {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-3deg) scale(1.04); }
+  75% { transform: rotate(3deg) scale(1.04); }
 }
 
 @keyframes lovePulse {
