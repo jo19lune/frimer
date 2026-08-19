@@ -26,47 +26,13 @@ function goTo(screenId) {
 }
 
 const envelope = document.getElementById("envelope");
-const typedText = document.getElementById("typed-text");
 const btnQuestion = document.getElementById("btn-question");
-
-const message = [
-  "Salut à toi ✨",
-  "Depuis qu'on se parle, mes journées ont un peu plus de couleurs.",
-  "Tu illumines mon quotidien, même de loin.",
-  "Et du coup... j'ai une petite question pour toi 😳"
-];
 
 document.getElementById("btn-open").addEventListener("click", () => {
   goTo("letter");
-  setTimeout(() => {
-    envelope.classList.add("open");
-    setTimeout(typeMessage, 600);
-  }, 300);
+  setTimeout(() => envelope.classList.add("open"), 300);
+  setTimeout(() => btnQuestion.classList.remove("hidden"), 2500);
 });
-
-function typeMessage() {
-  let lineIdx = 0;
-  let charIdx = 0;
-
-  function tick() {
-    if (lineIdx >= message.length) {
-      typedText.classList.add("done");
-      btnQuestion.classList.remove("hidden");
-      return;
-    }
-    const line = message[lineIdx];
-    typedText.innerHTML += line[charIdx] || "";
-    charIdx++;
-    if (charIdx >= line.length) {
-      typedText.innerHTML += "<br><br>";
-      lineIdx++;
-      charIdx = 0;
-    }
-    setTimeout(tick, 30);
-  }
-
-  tick();
-}
 
 btnQuestion.addEventListener("click", () => goTo("question"));
 
