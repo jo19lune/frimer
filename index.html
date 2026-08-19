@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pour toi 💖</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="loader-overlay">
+    <div class="loader">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+
+  <div id="hearts"></div>
+
+  <section id="intro" class="screen active">
+    <h1 class="title-glow">Salut, petite étoile 🌟</h1>
+    <p class="subtitle">J'ai préparé quelque chose pour toi...</p>
+    <button id="btn-open" class="btn-pulse">Ouvre-moi 💌</button>
+  </section>
+
+  <section id="letter" class="screen">
+    <div class="envelope" id="envelope">
+      <div class="flap">
+        <div class="seal">💖</div>
+      </div>
+      <div class="letter-paper">
+        <div id="typed-text"></div>
+      </div>
+    </div>
+    <button id="btn-question" class="btn-pulse hidden">La suite ➡️</button>
+  </section>
+
+  <section id="question" class="screen">
+    <h2 class="title-glow">Tu veux être ma copine ? 🥺👉👈</h2>
+    <p id="no-message" class="subtitle hidden">Réfléchis bien... je te préviens 😏</p>
+    <div class="buttons">
+      <button id="btn-yes" class="btn-love">OUI 💖</button>
+      <button id="btn-no" class="btn-no">Non...</button>
+    </div>
+  </section>
+
+  <section id="victory" class="screen">
+    <div class="big-hearts">
+      <span>💖</span>
+      <span>💗</span>
+      <span>💘</span>
+      <span>💖</span>
+    </div>
+    <h2 class="title-glow">Et voilà, c'est officiel ! 🎉</h2>
+    <p class="subtitle">Tu viens de faire de moi la personne la plus heureuse du monde.<br>Je t'aime ❤️</p>
+  </section>
+
+  <script src="js/scripts.js"></script>
+</body>
+</html>
