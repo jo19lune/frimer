@@ -2,15 +2,16 @@ const overlay = document.getElementById("loader-overlay");
 setTimeout(() => overlay.classList.add("hidden"), 3200);
 
 const heartsLayer = document.getElementById("hearts");
-const emojis = ["💖", "💕", "💗", "💓", "🌹", "💘", "❤️"];
+const emojis = ["💖", "💕", "💗", "💓", "🌸", "💘", "❤️", "💜", "🤍"];
 
 function spawnFloatingHeart() {
   const el = document.createElement("div");
-  el.className = "heart";
+  el.className = "heart" + (Math.random() > 0.5 ? " sway" : "");
   el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
   el.style.left = Math.random() * 100 + "vw";
   el.style.fontSize = 14 + Math.random() * 26 + "px";
-  el.style.animationDuration = 6 + Math.random() * 8 + "s";
+  el.style.setProperty("--duration", (6 + Math.random() * 8) + "s");
+  el.style.setProperty("--delay", (Math.random() * 2) + "s");
   heartsLayer.appendChild(el);
   setTimeout(() => el.remove(), 16000);
 }
@@ -34,20 +35,23 @@ document.getElementById("btn-open").addEventListener("click", () => {
   setTimeout(() => btnQuestion.classList.remove("hidden"), 2500);
 });
 
-btnQuestion.addEventListener("click", () => goTo("question"));
+btnQuestion.addEventListener("click", () => goTo("reassurance"));
+
+const btnToQuestion = document.getElementById("btn-to-question");
+btnToQuestion.addEventListener("click", () => goTo("question"));
 
 const btnYes = document.getElementById("btn-yes");
 const btnNo = document.getElementById("btn-no");
 const noMessage = document.getElementById("no-message");
 
 const taunts = [
-  "T'es sûre ? 😢",
-  "Réfléchis bien... 🤔",
-  "Mais non ! 🤭",
-  "Impossible ! 😜",
-  "Abandonne, tu vas dire oui 😏",
-  "Toujours pas ? 💅",
-  "C'est le destin, accepte-le ✨"
+  "Je comprends que c'est difficile... mais je suis là 💗",
+  "Prends ton temps, je ne bouge pas d'ici 🤍",
+  "La distance n'est qu'un détail, pas une frontière ✨",
+  "Je sais que ça fait mal, mais je t'aime quand même 💖",
+  "On peut traverser ça, je te le promets 🫂",
+  "Tu n'es pas seule, même quand tu te sens loin 🌟",
+  "Je serai toujours là, quoi qu'il arrive 💕"
 ];
 
 let noCount = 0;
@@ -98,7 +102,7 @@ function flee() {
   if (noCount >= 8) {
     btnNo.style.animation = "none";
     btnNo.classList.add("btn-love");
-    btnNo.textContent = "OUI aussi 💖";
+    btnNo.textContent = "Je t'aime aussi 💖";
     const node = btnNo.cloneNode(true);
     btnNo.parentNode.replaceChild(node, btnNo);
     node.addEventListener("click", celebrate);
