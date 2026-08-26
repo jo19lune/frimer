@@ -900,7 +900,7 @@
 <div id="audio-player" onclick="toggleAudio()">
   <span class="play-icon" id="play-icon">🔇</span>
   <span class="track-name">Musique romantique</span>
-  <audio id="bg-music" loop preload="auto" src="assets/music/Musique%20Background%20Music%20Piano,%20Drame%20Libres%20de%20Droits.m4a"></audio>
+  <audio id="bg-music" loop preload="auto" autoplay src="assets/music/Musique%20Background%20Music%20Piano,%20Drame%20Libres%20de%20Droits.m4a"></audio>
 </div>
 
 <script>
@@ -1219,6 +1219,17 @@ function answerYes() {
 // ═══════════════════════════════════════
 let audioPlaying = false;
 
+function startMusic() {
+  const icon = document.getElementById('play-icon');
+  const music = document.getElementById('bg-music');
+  if (audioPlaying) return;
+  music.volume = 0.6;
+  music.play().then(() => {
+    icon.textContent = '🔊';
+    audioPlaying = true;
+  }).catch(() => {});
+}
+
 function toggleAudio() {
   const icon = document.getElementById('play-icon');
   const music = document.getElementById('bg-music');
@@ -1228,12 +1239,21 @@ function toggleAudio() {
     icon.textContent = '🔇';
     audioPlaying = false;
   } else {
-    music.volume = 0.6;
-    music.play().catch(() => {});
-    icon.textContent = '🔊';
-    audioPlaying = true;
+    startMusic();
   }
 }
+
+// Auto-play on load, fallback to first user interaction
+window.addEventListener('load', () => {
+  setTimeout(startMusic, 800);
+  const tryOnInteract = () => {
+    startMusic();
+    document.removeEventListener('click', tryOnInteract);
+    document.removeEventListener('touchstart', tryOnInteract);
+  };
+  document.addEventListener('click', tryOnInteract);
+  document.addEventListener('touchstart', tryOnInteract);
+});
 
 // ═══════════════════════════════════════
 //  MOBILE MENU
